@@ -1,0 +1,545 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Crystallization for products of truncated powers on the line},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Crystallization for products of truncated powers}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\bInd}{D_{\rm ind}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad FOURIER ANALYSIS
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Crystallization for products of\\truncated powers on the line\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We minimize the energy of an arbitrary periodic probability in dimension $k$ for the potential $\prod_{i=1}^k (1-x_i^2)_+^a$, counting all period images and the diagonal, and multiplying by the cell volume. For every sufficiently large real $a$, the unique minimizer up to translation and choice of period cell is the equally weighted cubic grid of a specified spacing, the same in every dimension. The minimum factors exactly. A compactly supported correction interpolates the values and derivatives of a normalized Bessel function at all nonzero integer multiples of a frequency chosen by stationarity. Five cancellations control its Fourier tail even near the contact points. We also determine the best exponential rate of a collision estimate for independent coordinate blocks of vanishing relative size. At small thresholds a single one-dimensional grid repeated in all coordinates achieves this rate, with an exponentially small improvement over uniform sampling.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+A bounded repulsive potential may favor clustering. Its Fourier transform can be negative, and a periodic arrangement may then have lower energy than the uniform measure. Even in one dimension, locating the first negative minimum of the transform leaves two problems. All the higher harmonics enter the energy of a grid. Also one needs a lower bound for arbitrary competitors, including those with unequal weights or a much larger period. We solve these problems for the truncated powers
+\[
+ h_a(x)=(1-x^2)_+^a,\qquad
+ J(a)=\int_\R h_a(x)\,dx
+       =\frac{\sqrt\pi\,\Gamma(a+1)}{\Gamma(a+3/2)}
+\]
+at sufficiently large real $a$. At $a=0$ use the open interval indicator. Our bound is sharp for every coordinate product of the potential and allows correlations across the coordinates. All logarithms are natural.
+
+\subsection{The energy and the main theorem}
+
+Let $\Lambda$ be any full-rank lattice in $\R^k$ of covolume $v$, and $\mu$ a Borel probability on the torus $\R^k/\Lambda$. For $K_{a,k}(x)=\prod_{i=1}^k h_a(x_i)$ put
+\begin{equation}\label{eq:energy}
+ \EE_{a,k}(\Lambda,\mu)
+   =v\iint\sum_{\ell\in\Lambda}K_{a,k}(x-y+\ell)\,d\mu(x)d\mu(y),
+ \qquad
+ \beta_k(a)=-\frac1k\log\inf_{\Lambda,\mu}\EE_{a,k}.
+\end{equation}
+All images are included, also those for $x=y$. Representatives may be chosen arbitrarily. In particular the uniform probability gives $J(a)^k$, and the probability concentrated at zero on the torus of $\delta\Z^k$ gives
+$(\delta\sum_{m\in\Z}h_a(m\delta))^k$. A periodic lift of a torus probability has mass one per cell.
+
+Write $J_\nu$ for the Bessel function of the first kind, and $j_{\nu,1}$ for its first positive zero. Set
+\begin{equation}\label{eq:H}
+ \nu=a+\tfrac12,\qquad w=j_{\nu+1,1},\qquad
+ H(q)=\frac1{J(a)}\int_\R e^{-iqx}h_a(x)\,dx,\qquad r(a)=-H(w).
+\end{equation}
+
+\begin{theorem}[Crystallization]\label{thm:crystal}
+There exist absolute constants $a_0>1$ and $c>0$ with the following properties. For each real $a\ge a_0$ there exists a spacing $0<\delta<1$ such that for all $k\ge1$,
+\begin{equation}\label{eq:grid}
+ \EE_{a,k}(\Lambda,\mu)\ \ge\
+ \left(\delta\sum_{m\in\Z}h_a(m\delta)\right)^k .
+\end{equation}
+Equality holds precisely when the periodic lift is supported on a translate of $\delta\Z^k$ with equal positive mass at every grid point. In particular the optimal spacing and $\beta_k(a)$ are independent of $k$. With $r=r(a)>0$ one has
+\begin{equation}\label{eq:price}
+ \delta=\frac{2\pi}{w+O(e^{-c\nu})},\qquad
+ \beta_k(a)+\log J(a)=2r(1+O(e^{-c\nu})).
+\end{equation}
+\end{theorem}
+
+We give a defining equation for the spacing in Lemma~\ref{lem:tune}. The scale of the gain is
+\[
+ r(a)\asymp\nu^{-1/6}(2/e)^\nu e^{-\kappa\nu^{1/3}},
+ \qquad \kappa=2^{-1/3}|a_1|,
+\]
+where $a_1<0$ is the Airy zero closest to zero. We make no numerical claim for $a_0$. The behavior at the other end of the power range is simpler. Section~\ref{sec:collision} shows that $\beta_k(a)=0$ exactly for $0\le a\le1$ among nonnegative powers. Determining the optimal geometry at all intermediate powers is a separate question.
+
+The proof constructs a nonnegative minorant whose Fourier transform is nonnegative and vanishes exactly at the nonzero reciprocal grid points. The correction to the potential is supported in the first spacing on either side of zero. To match both values and first derivatives at all contacts we adjust the reciprocal spacing by an exponentially small amount. Ignoring this adjustment loses one moment cancellation and can invalidate the sign argument at high frequencies. We prove estimates up to each contact. In higher dimensions equality first gives a weighted tiling by cubes. The strict spatial inequality rules out relative shifts of neighboring cubes.
+
+\subsection{A collision problem}
+
+As an application, let $g(x)=-\log(1-x^2)$ for $|x|<1$ and $+\infty$ otherwise. Declare a conflict between points when the sum of $g$ over their coordinate differences is strictly less than $kt$, with $t>0$. We consider the expected number of conflicting images for two independent samples times the cell volume. For inputs that factor into independent blocks of maximum dimension $o(k)$, Theorem~\ref{thm:blocks} determines the best negative logarithm per dimension of this quantity. At small fixed $t$, Theorem~\ref{thm:small} gives a single scalar grid repeated in every dimension, with a finite error bound and an asymptotic formula for the improvement over uniform sampling. The grid is used for sampling \emph{before} selecting a separated subset. We also describe the unrestricted variational problem, for which the small-block bound need not apply.
+
+\subsection{Prior work}
+
+S\"ut\H{o} \cite[Theorem 4.1]{suto1} studies measure energies arising in the high-density limit. The one-dimensional result \cite[Theorem 1]{suto2} uses a lower comparison with a tent on the support after scaling. Here $h_a(x)/(1-x)\to0$ as $x\uparrow1$ when $a>1$. A shorter tent will suffice for some coarse bounds below. For the significance of a negative Fourier minimum in the physics of clusters see Likos et al.~\cite{likos} and Mendoza-Coto et al.~\cite{mendoza}.
+
+A close mathematical precedent is Edwin \cite[Theorems 1.3 and 2.3, Proposition 3.2, Hypothesis 3.3 and Section 5]{edwin}. For $1/(1+x^\alpha)$ with even integer $\alpha>2$, that work obtains a distinguished spacing and a sharp result on the line using a band-limited auxiliary function with double interpolation in space. See in particular \cite[(5.1)]{edwin}. Here we interpolate a correction in frequency. Its inverse transform has short support, leaving the entire spatial tail of $h_a$ unchanged. Our estimates concern a Bessel function of increasing order. Control of both pointwise signs permits products in arbitrary dimension. For related interpolation and linear programming principles see Carneiro, Littmann and Vaaler \cite[Theorems 2 and 3]{clv} and Cohn et al.~\cite[Proposition 1.6 and Theorem 1.7]{ckmrv}. The quantities minimized in \eqref{eq:energy} include a volume factor and self interactions, with the lattice of periods also variable.
+
+\section{Tuning a reciprocal spacing}
+
+The constants below are independent of $a$ for $a$ sufficiently large. We may decrease a positive constant $c$ in successive exponential estimates. By the Bessel integral, recurrence and differential equation \cite[10.9.4, 10.6.2 and 10.2.1]{dlmf}, for $q>0$,
+\begin{align}
+ H(q)&=2^\nu\Gamma(\nu+1)q^{-\nu}J_\nu(q),&
+ H'(q)&=-2^\nu\Gamma(\nu+1)q^{-\nu}J_{\nu+1}(q),\label{eq:bessel}\\
+ H''(q)&+\frac{2\nu+1}{q}H'(q)+H(q)=0.\nonumber
+\end{align}
+Use the even extension at negative $q$. The function $H$ is strictly decreasing on $(0,w)$, $H(w)=-r<0$ since $J_\nu(w)=J'_{\nu+1}(w)<0$, and $H''(w)=r$. In addition
+\begin{equation}\label{eq:decay}
+ \frac{d}{dq}\left(H^2+(H')^2\right)=-2(2\nu+1)(H')^2/q\le0 .
+\end{equation}
+
+\begin{lemma}\label{lem:asym}
+With $\kappa$ as in the introduction and an absolute $C_1>0$,
+\begin{align}
+ w&=\nu+1+\kappa(\nu+1)^{1/3}+O(\nu^{-1/3}),\nonumber\\
+ r&=(C_1+o(1))\nu^{-1/6}(2/e)^\nu \exp(-\kappa\nu^{1/3}).\label{eq:r}
+\end{align}
+For $q\ge\nu$ and $i=0,1,2$,
+\begin{equation}\label{eq:tail}
+ |H^{(i)}(q)|\le C r\,\nu^{2/3}(w/q)^\nu .
+\end{equation}
+On every fixed bounded interval of $s$,
+\begin{equation}\label{eq:ode}
+ H(w+s)/r\longrightarrow -(1+s)e^{-s}
+ \quad\text{in } C^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The fixed-index large-order zero and derivative expansions \cite[10.21.32, 10.21.34 and 10.21.42]{dlmf} give the stated expansion of $w$ and
+$-J'_{\nu+1}(w)=(C_2+o(1))\nu^{-2/3}$ with $C_2>0$. Only the first zero is used. Stirling's formula in \eqref{eq:bessel} and
+$\nu\log(w/\nu)=\kappa\nu^{1/3}+1+O(\nu^{-1/3})$
+give \eqref{eq:r}, with $C_1=\sqrt{2\pi}\,C_2/e$.
+
+In Schl\"afli's formula \cite[10.9.6]{dlmf}, the first term of $J_\nu$ is an integral of a cosine over a finite interval and remains bounded through two derivatives in $q$. The $i$th derivative of the second term is bounded by
+$\pi^{-1}\int_0^\infty(\sinh u)^i e^{-q\sinh u-\nu u}\,du$,
+uniformly bounded here. The first two derivatives of $q^{-\nu}$ relative to $q^{-\nu}$ are bounded for $q\ge\nu$. Divide by $r$ using the estimate at $w$ to obtain \eqref{eq:tail}. Finally the equation centered at $w$ has drift $(2\nu+1)/(w+s)\to2$ uniformly on bounded intervals, with initial data $(-1,0)$ after division by $r$. Continuous dependence for linear differential equations gives the solution limit in $C^1$, and the equation gives the second derivative limit as well.
+\end{proof}
+
+\begin{lemma}\label{lem:tune}
+For all sufficiently large $a$ the function $L(\omega)=\sum_{j\ge1}H(j\omega)$ has a unique stationary point in $|\omega-w|\le1/4$. It satisfies $\omega=w+O(e^{-c\nu})$.
+Set
+\[
+ \delta=2\pi/\omega,\quad F(y)=H(\omega y),\quad
+ d_j=F(j),\quad b_j=F'(j)\quad(j\ne0),\quad
+ d_0=-\sum_{j\ne0}d_j,\quad b_0=0 .
+\]
+Let $d^*_0=2r$, $d^*_{\pm1}=-r$, $d^*_j=0$ otherwise, and $e_j=d_j-d_j^*$. Then
+\begin{align}
+ \sum_{j\in\Z}(1+|j|)^6(|e_j|+|b_j|)&\le Cr e^{-c\nu},\label{eq:small}\\
+ \sum_j e_j=\sum_j j e_j=\sum_j b_j=\sum_j j b_j=\sum_j j^2 b_j&=0.\label{eq:cancel}
+\end{align}
+\end{lemma}
+\begin{proof}
+Uniformly on this interval the terms with $j\ge2$ and their first and second derivatives sum absolutely to $O(r e^{-c\nu})$ by \eqref{eq:tail}. Indeed $(w/\omega)^\nu$ is bounded and any of the fixed polynomial weights needed here times $j^{-\nu}$ has exponentially small sum starting at two. By \eqref{eq:ode}, $H''\ge r/3$ on the interval for large $a$, since the second derivative of the limiting function is $(1-s)e^{-s}$. Thus $L'$ is strictly increasing, has opposite signs at the endpoints and is $O(r e^{-c\nu})$ at $w$. This gives the stationary point and its displacement. At $j=1$ use $H'(w)=0$ and the uniform $C^2$ bound in \eqref{eq:ode}. At $j\ge2$ use \eqref{eq:tail} again, absorbing factors of $\omega$ and powers of $\nu$ by decreasing $c$. Parity and the choice of $d_0$ give \eqref{eq:small}. They also give all the cancellations except
+$\sum_j j b_j=2\omega L'(\omega)=0$,
+which uses the complete stationarity equation.
+\end{proof}
+
+\section{A compactly supported correction}
+
+Use the Fourier transform $\widehat p(y)=\int e^{-2\pi iuy}p(u)\,du$. In units of the proposed spacing put
+\[
+ p(u)=\delta h_a(\delta u)/J(a),\qquad
+ \widehat p(y)=F(y),\qquad S(y)=\left(\frac{\sin\pi y}{\pi y}\right)^2,\quad S(0)=1.
+\]
+We seek $f=p-d$ with $f\ge0$, $\widehat f\ge0$ and $\widehat f(j)=\widehat f'(j)=0$ at the nonzero integers. Define
+\begin{align}
+ D(y)&=\sum_{j\in\Z}S(y-j)\big[d_j+(y-j)b_j\big],\label{eq:card}\\
+ d(u)&=(1-|u|)_+\sum_j d_j e^{2\pi iju}
+  +\frac{i\,\sgn(u)}{2\pi}\ind_{\{|u|<1\}}\sum_j b_j e^{2\pi iju}.\label{eq:spatial}
+\end{align}
+The function $d$ is real and even. It is continuous, including at zero and the endpoints by \eqref{eq:cancel}. Then $\widehat d=D$, since the tent has transform $S$ and integration by parts using its weak derivative gives the second term. The sums may be integrated and differentiated in frequency term by term by \eqref{eq:small}, or by taking the transform of the partial sums and using compact support. Thus $D(j)=d_j$ and $D'(j)=b_j$ for all integers.
+
+\begin{lemma}\label{lem:d}
+For all sufficiently large $a$ we have $0\le d\le p$, with $d>0$ precisely on $0<|u|<1$, and $p-d>0$ on $|u|<1/\delta$. If $d^*,D^*$ are formed with data $d_j^*,0$, then
+\begin{align}
+ d^*(u)&=2r(1-|u|)_+(1-\cos(2\pi u)),\nonumber\\
+ D^*(y)&=r\,\frac{\sin^2(\pi y)}{\pi^2}\,
+                 \frac{2(1-3y^2)}{y^2(1-y^2)^2},\label{eq:mainD}
+\end{align}
+with removable values understood. Uniformly in $u$, $d(u)=d^*(u)(1+O(e^{-c\nu}))$, and $\|D-D^*\|_{C^2(\R)}\le Cr e^{-c\nu}$.
+\end{lemma}
+\begin{proof}
+The two displayed identities follow by summing three terms. Write $z=\dist(u,\Z)$. Expand the exponential in the two error series of \eqref{eq:spatial} around a nearest integer. By \eqref{eq:small} and \eqref{eq:cancel}, the series with coefficients $e_j$ is $O(r e^{-c\nu} z^2)$ and the one with coefficients $b_j$ is $O(r e^{-c\nu} z^3)$. On $|u|\le1$ use $z\le1-|u|$ and $1-\cos(2\pi u)\asymp z^2$. This proves the relative estimate, including vanishing at $0,\pm1$. Its absolute integral and compact support give the $C^2$ bound. Since $\delta\asymp1/\nu$, $J(a)\asymp\nu^{-1/2}$ by Stirling, and $(1-\delta^2u^2)^a$ tends uniformly to one on $|u|\le1$, we have $p(u)\asymp\nu^{-1/2}$ there. This dominates the correction. Outside this interval $d=0$, proving all the spatial claims.
+\end{proof}
+
+\subsection{An alternative spatial formula}
+
+To check the sign and normalization in \eqref{eq:spatial}, form the periodic sums
+\[
+ P(u)=\sum_m p(m+u),\qquad M(u)=\sum_m(m+u)p(m+u).
+\]
+Both sums are locally finite. Since $\widehat{up}(j)=iF'(j)/(2\pi)$, their absolutely convergent Fourier series give for $0<u<1$
+\begin{equation}\label{eq:finite}
+ d(u)=(1-u)[P(u)-P(0)]+M(u)
+      =\sum_m(m+1)p(m+u)-(1-u)P(0).
+\end{equation}
+Equivalently the desired vanishing of the nonconstant Fourier modes of the periodizations of $f$ and $uf$, together with evenness, $d(0)=d(\pm1)=0$ and short support, forces
+\[
+ d(u)+d(u-1)=P(u)-P(0),\qquad
+ u d(u)+(u-1)d(u-1)=M(u).
+\]
+Solving gives \eqref{eq:finite}. Here $M'(0)=\sum_m[p(m)+mp'(m)]$ is the derivative of $P(0)$ in $\log\delta$ when the spacing varies at fixed $a$. It vanishes precisely by stationarity, since $P(0)=1+2L(2\pi/\delta)$. In particular the finite spatial sum can be used for checking the construction independently of truncations of \eqref{eq:card}.
+
+\section{Positivity at all frequencies}
+
+\begin{proposition}\label{prop:sign}
+For all sufficiently large real $a$, $\widehat f=F-D\ge0$ everywhere, with zeros precisely at the nonzero integers. Each of these zeros has order two.
+\end{proposition}
+
+\begin{proof}
+The functions are even. We treat three parts of the nonnegative axis.
+
+\paragraph{Low frequencies, $0\le y\le3/4$.}
+Until the first zero of $H$, $U=-H'/H$ solves
+\[
+ U'=1-(2\nu+1)U/q+U^2,\qquad U(q)=q/(2\nu+2)+O_\nu(q^3)
+ \quad(q\downarrow0).
+\]
+The expansion follows from \eqref{eq:bessel} and evenness. On $0<q\le\nu$, $U$ cannot cross $q/\nu$ from below, since at a contact its derivative would be at most $-1/\nu$. Integrating gives $H(q)\ge\exp(-q^2/(2\nu))$ and hence also rules out a zero in this range. Now $q=\omega y\le(3/4+o(1))\nu$. Since $9/32<1-\log2$, the lower bound dominates $|D(y)|=O(r)$ by \eqref{eq:r} and Lemma~\ref{lem:d}.
+
+\paragraph{The first trough, $3/4\le y\le3/2$.}
+On this whole interval $D(y)\le-\eta r$ for some absolute $\eta>0$ by \eqref{eq:mainD}, including the value $D^*(1)=-r$, and the uniform error estimate. Put $s=\omega(y-1)$. For bounded $s$,
+\begin{equation}\label{eq:near}
+ \frac{(F-D)(1+s/\omega)}r\ \longrightarrow\ 1-(1+s)e^{-s}
+       \quad\text{in } C^2 ,
+\end{equation}
+by \eqref{eq:ode}, $\omega-w=o(1)$ and Lemma~\ref{lem:d}. The limiting function vanishes just at zero, with positive second derivative there. At $s=0$ each function on the left and its derivative vanish by interpolation. On a small fixed interval about zero the second derivative is therefore uniformly positive for large $a$. On the remaining compact set up to any fixed $|s|\le A$ positivity follows from the positive minimum of the limit. This proves strict positivity away from the double zero in that window.
+
+Choose $A>2$ large. For $s\le-A$, $H(\omega-A)>0$ by \eqref{eq:ode}, and $H$ decreases up to $w$. For $s\ge A$, take $A$ large enough that $H(\omega+A)^2+H'(\omega+A)^2<(\eta r/2)^2$ by \eqref{eq:ode}. Monotonicity in \eqref{eq:decay} then gives $F-D>0$ for the remaining points of this interval. The choice of $A$ precedes the final choice of the lower bound on $a$.
+
+\paragraph{Higher frequencies, $y\ge3/2$.}
+Take a nearest integer $\ell\ge2$ and put $v'=y-\ell$. On $[\ell-1/2,\ell+1/2]$,
+\[
+ |F|+|F'|+|F''|\le C r e^{-c\nu}\ell^{-4}
+\]
+by \eqref{eq:tail}. Indeed $\ell-1/2\ge3\ell/4\ge3/2$, and the factors $\omega^i$ for $i\le2$ are absorbed by decreasing $c$. Retain the exact term of \eqref{eq:card} at $\ell$. Taylor's theorem and $S(0)=1$, $S'(0)=0$ give
+\begin{equation}\label{eq:own}
+ \big|F(y)-S(v')[d_\ell+v'b_\ell]\big|
+ \le Cr e^{-c\nu}\ell^{-4}|v'|^2
+ \le Cr e^{-c\nu} y^{-4}\sin^2(\pi y).
+\end{equation}
+The other errors obey
+\begin{equation}\label{eq:rest}
+ \left|\sum_{j\ne\ell}\left(\frac{e_j}{(y-j)^2}+
+                     \frac{b_j}{y-j}\right)\right|
+ \le Cr e^{-c\nu}y^{-4}.
+\end{equation}
+For $|j|\le y/2$, replace the two rational factors by
+$y^{-2}+2jy^{-3}$ and $y^{-1}+jy^{-2}+j^2y^{-3}$.
+The respective errors are bounded by $Cj^2 y^{-4}$ and $C|j|^3 y^{-4}$. If $|j|>y/2$ and $j\ne\ell$, the distance to $y$ is at least $1/2$. Thus the same total bound in \eqref{eq:rest} for these terms and their replacement polynomials follows from the sixth moment bound \eqref{eq:small}. For example the coefficients in this tail have total absolute value $O(r e^{-c\nu}y^{-6})$ and the same sum with weight $j^2$ is $O(r e^{-c\nu}y^{-4})$. Include only the replacement polynomials for $j=\ell$ at the same cost. Their full sums cancel by \eqref{eq:cancel}. This proves \eqref{eq:rest}.
+
+Since $d_\ell^*=0$, the estimates give
+\[
+ F(y)-D(y)=-D^*(y)+O(r e^{-c\nu} y^{-4}\sin^2(\pi y)).
+\]
+From \eqref{eq:mainD}, $-D^*(y)\ge c_0 r y^{-4}\sin^2(\pi y)$ here with absolute $c_0>0$. The quotient after removing $r y^{-4}\sin^2(\pi y)$ has a positive continuous extension and tends to $6/\pi^2$. This proves the required strict sign off the integers and the positive quadratic coefficient at every contact. An absolute uniform approximation without the sine factor would not suffice.
+\end{proof}
+
+\section{Sharpness and the equality case}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crystal}]
+Return to the original length scale by setting $f_0(x)=J(a) f(x/\delta)/\delta$. It is continuous and compactly supported, $0\le f_0\le h_a$ and $f_0>0$ on $(-1,1)$. The difference $h_a-f_0$ is positive exactly for $0<|x|<\delta$. Its use as a correction gives
+\begin{equation}\label{eq:integral}
+ \int f_0=J(a)(1-d_0)=J(a)\sum_{j\in\Z}H(j\omega)
+           =\delta\sum_{m\in\Z}h_a(m\delta),
+\end{equation}
+the last identity by the absolutely convergent Fourier series of $P$ in \eqref{eq:finite}. By Proposition~\ref{prop:sign}, $\widehat f_0$ is nonnegative, vanishing precisely on $\delta^{-1}(\Z\setminus\{0\})$.
+
+Take the pointwise lower bound $f_0^{\otimes k}\le K_{a,k}$. Its periodization on the torus has Fourier coefficients $v^{-1}\prod_i\widehat f_0(\xi_i)$ on the dual lattice $\Lambda^*$ of frequencies taking integer values on $\Lambda$. Applying product Fej\'er means in period coordinates gives uniform convergence for this continuous periodic function. Pairing with two independent samples multiplies each coefficient by $|\widehat\mu(\xi)|^2$, with $\widehat\mu(\xi)=\int e^{-2\pi i\xi\cdot x}\,d\mu(x)$. All contributions are nonnegative. Multiplication by $v$ and retention of the zero frequency prove \eqref{eq:grid}. The grid attains this value by direct summation. Also $d_0=2r+O(r e^{-c\nu})$ by Lemma~\ref{lem:tune}. Expanding $-\log(1-d_0)$ gives \eqref{eq:price} by \eqref{eq:r}.
+
+Suppose equality holds and let $X$ be the support of the periodic lift. The integral of the continuous nonnegative difference of the periodized potentials vanishes. By the definition of support, the difference vanishes at every pair in the support, and each nonnegative image term must vanish separately. Thus if $x,y\in X$ and all $|x_i-y_i|<1$, no coordinate can satisfy $0<|x_i-y_i|<\delta$, because the other factors are strictly positive. In particular distinct points are separated by at least $\delta$ in the maximum norm. Each period cell has a finite number of atoms of positive weight, and the translates of $[-\delta/2,\delta/2]^k$ centered at $X$ have disjoint interiors.
+
+In frequency, at every nonzero $\xi\in\Lambda^*$ with $\widehat\mu(\xi)\ne0$, some $\delta\xi_i$ must be a nonzero integer. Indeed the Fej\'er weight of each fixed frequency tends to one. At every such frequency the transform of the indicator of this cube vanishes. Convolving the lifted probability with that indicator therefore gives a periodic function that is constant almost everywhere by Fourier uniqueness, with positive mean $\delta^k/v$. On the interior of each cube this equals its atom weight almost everywhere. All weights are equal. The closed cubes cover space, since local finiteness would turn any uncovered point into an open gap.
+
+It remains to exclude sliding rows of cubes. Across each face of a given cube there is a neighbor intersecting that face in positive relative measure. Indeed one can approach the relative interior from outside, and only finitely many cubes meet a small neighborhood of the face. Their closed intersections cover that relative interior, so one has positive relative measure. The center difference in the normal direction is exactly $\delta$ in absolute value by disjoint interiors and contact, and all other absolute differences are strictly less than $\delta$. Since $\delta<1$, the spatial equality just proved forces these other differences to vanish. In dimension one use adjacent intervals directly. Iterating over faces gives an entire translate of $\delta\Z^k$ in $X$. Its cubes already tile space, so there are no additional centers.
+
+Conversely, any such translated equal-weight grid in any compatible period cell gives the grid energy. For instance the sum over all images seen from any one of its atoms is independent of the atom, and its mass is $\delta^k/v$. This proves the equality assertion.
+\end{proof}
+
+\section{Hard conflicts and independent blocks}\label{sec:collision}
+
+Keep the convention $h_0=\ind_{(-1,1)}$. Let
+\[
+ g(u)=
+ \begin{cases}-\log(1-u^2)&(|u|<1),\\ +\infty&(|u|\ge1),\end{cases}
+ \qquad G(x)=\sum_{j=1}^k g(x_j).
+\]
+Two centers conflict when $G$ of their difference is strictly less than $kt$ for a prescribed $t>0$. Let $F_k(t)$ denote the natural logarithm per dimension of the supremal upper center intensity of sets without conflicts between distinct centers. We use translated large Euclidean balls as windows. On a torus as in \eqref{eq:energy} define the locally finite difference measure $\sigma$ by
+\[
+ \int \varphi\,d\sigma
+ =\iint \sum_{\ell\in\Lambda}\varphi(x-y+\ell)\,d\mu(x)d\mu(y).
+\]
+In this section $\sigma$ omits the covolume factor. Set
+\begin{align}
+ Q_t&=\sigma\{G<kt\},& R_t&=-k^{-1}\log(vQ_t),\nonumber\\
+ Z(a)&=\int K_{a,k}\,d\sigma,& vZ(a)&=\EE_{a,k}(\Lambda,\mu).\label{eq:counts}
+\end{align}
+On the open cube $K_{a,k}=\exp(-aG)$ and it is zero outside, also for $a=0$. In particular $Z(0)$ is finite. Both $Q_t$ and $Z(a)$ are positive by partitioning a bounded cell into finitely many sufficiently small pieces.
+
+\begin{proposition}\label{prop:all}
+For unrestricted periodic probabilities,
+\[
+ F_k(t)=\sup_{\Lambda,\mu}R_t .
+\]
+\end{proposition}
+\begin{proof}
+First enlarge the period cell by passing to $m\Lambda$ for an integer $m$, mixing the copies of $\mu$ uniformly over the cosets. Reindexing the differences multiplies $v$ by $m^k$ and divides $\sigma$ by $m^k$. We may thus assume the shortest period exceeds $2\sqrt{k}$. Each pair has at most one conflicting image, so $Q_t$ is its probability and there are no nontrivial self conflicts.
+
+Draw $N$ independent representatives and join distinct labels whenever they conflict, including coincidences. In a random ordering keep each label earlier than all its neighbors. The expected number given the graph is the sum of reciprocal closed degrees. Cauchy--Schwarz and Jensen give an unconditional lower bound $N/(1+(N-1)Q_t)$, since the expected sum of closed degrees is $N+N(N-1)Q_t$. There exists a periodic separated set with at least this many centers per cell. Send $N\to\infty$ to get a supremal intensity at least $1/(vQ_t)$. Conversely a uniform sample of the representatives of any periodic separated set gives $Q_t$ equal to the reciprocal number of centers in its cell.
+
+Periodic sets approximate the unrestricted supremum. At fixed $k,t$ the exclusion set contains a ball about zero, so every admissible set has a uniform local count bound from disjoint smaller balls. For a fixed grid of side $S$, the cubes crossing the boundary of a growing ball contain a negligible fraction of its volume in centers by this bound. Some interior cube therefore has center density at least the window average up to $o(1)$. Repeat that cube with period $S+2$ in each coordinate, making all cross-cell differences legal. Send $S\to\infty$ to remove the relative loss. The strict inequality in the definition of conflict permits exact threshold contacts.
+\end{proof}
+
+\subsection{The soft values and a translation estimate}
+
+Put
+\begin{equation}\label{eq:ind}
+ \beta(a)=\sup_{k\ge1}\beta_k(a),\qquad
+ \bInd(t)=\sup_{a\ge0}[\beta(a)-at].
+\end{equation}
+
+\begin{lemma}\label{lem:tent}
+For $a\ge0$,
+\[
+ \max\{0,-\log J(a)\}\le\beta_k(a)\le\tfrac12\log\max(1,a),
+ \qquad \lim_{k\to\infty}\beta_k(a)=\beta(a).
+\]
+In every dimension $\beta_k(a)=0$ if and only if $0\le a\le1$. For every $d$-dimensional input, with $Z$ evaluated in that dimension,
+\begin{equation}\label{eq:half}
+ Z(a/2)\le7^d Z(a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $b=1/\sqrt{\max(1,a)}$ and $T_b(u)=(1-|u|/b)_+$. Then $T_b\le h_a$. For $a\le1$ this follows from $1-u^2\ge1-|u|$ on the unit interval in absolute value. For $a\ge1$ use $(1-u^2)^a\ge1-au^2\ge1-|u|/b$ for $|u|\le b$. The tent is the autocorrelation of an interval indicator divided by the length. It has nonnegative transform, so the zero Fourier mode argument of Section 5 gives $vZ(a)\ge b^k$. The uniform probability and the unit grid give the opposite estimates. Direct products make $k\beta_k(a)$ superadditive, so its slope tends to the supremum by Fekete's lemma. The bounds give zero up to power one. If $a>1$, a one-dimensional grid of spacing $1-\epsilon>1/2$ gives energy
+\[
+ (1-\epsilon)\left[1+2(2\epsilon-\epsilon^2)^a\right]<1
+\]
+for small $\epsilon>0$. Take products for higher dimensions.
+
+For \eqref{eq:half} use
+\[
+ h_{a/2}(u)\le\sum_{j\in\Z} c_j T_b(u-jb),\qquad
+ c_j=\sup_{|u-jb|<b}h_{a/2}(u).
+\]
+Indeed the hats form a partition of unity. If $a\le1$ their coefficients sum to at most three. For $a>1$ we have $c_j\le\exp(-(|j|-1)_+^2/2)$, giving a sum at most $3+\sqrt{2\pi}<7$ by integral comparison. On taking products, every translated tent product integrates against $\sigma$ to at most its unshifted value, since the Fourier coefficients after pairing with the two samples are nonnegative, and a phase has real part at most one. Fej\'er means justify the comparison. That unshifted value is at most $Z(a)$. Summing proves the estimate.
+\end{proof}
+
+\subsection{The independent-block exponent}
+
+\begin{theorem}\label{thm:blocks}
+Suppose both $\Lambda$ and $\mu$ factor as products over the same $l$ coordinate blocks with dimensions $d_i$ and maximum dimension $m$. Then
+\begin{equation}\label{eq:smallblock}
+ R_t\le \bInd(t)+\frac{2m\log7+3\log(8l)}k .
+\end{equation}
+There are such inputs in every growing dimension with $m=o(k)$ and $R_t\to\bInd(t)$. Thus $0\le\bInd(t)\le\liminf_k F_k(t)$.
+\end{theorem}
+
+\begin{proof}
+The difference measure factors into the block difference measures $\sigma_i$, including their period multiplicities. Denote the block energies without volumes by $Z_i(a)$. Tilt each block by the probability density $K_{a,d_i}/Z_i(a)$ relative to $\sigma_i$. The block costs $Y_i$ are now independent. If $a>0$, \eqref{eq:half} gives
+\begin{equation}\label{eq:tailtilt}
+ \Prob(aY_i>q)\le 7^{d_i}e^{-q/2}
+\end{equation}
+by the exponential moment at $a/2$. For $S=\sum_i Y_i$, the probability of $S<kt$ tends to one as $a\to\infty$ at fixed input by this bound. It is continuous for $a\ge0$ and equals $Q_t/Z(0)$ at zero. Use dominated convergence on the open cube with its finite measure, keeping the event fixed. This does not require a continuous cost distribution.
+
+If this initial ratio is at least $1/2$, then $vQ_t\ge1/2$ by Lemma~\ref{lem:tent} at zero. This suffices since $\bInd(t)\ge0$. Otherwise take $a>0$ making the tilted probability exactly $1/2$. Draw two independent copies of all tilted blocks. Replace the first sample one block at a time by the second. The first cost is below $kt$ and the last is at least $kt$ with probability $1/4$. Thus some fixed replacement crosses upwards with probability at least $1/(4l)$. Set $q=2m\log7+2\log(8l)$. By \eqref{eq:tailtilt} the incoming block has cost above $q/a$ with probability at most $1/(8l)$. Before this replacement the sample still has the tilted product law, and all costs are nonnegative. It follows that
+\[
+ \Prob(kt-q/a\le S<kt)\ge 1/(8l).
+\]
+Undoing the tilt gives
+\[
+ vQ_t\ge vZ(a)\,e^{akt-q}/(8l)
+       \ge \exp[-k(\beta(a)-at)-q]/(8l)
+\]
+and proves \eqref{eq:smallblock}.
+
+Conversely $Q_t\le e^{akt}Z(a)$ at every $a\ge0$. Given $\epsilon>0$ choose a finite $a$, a finite block dimension $d$ and an input in that dimension with
+$-d^{-1}\log(v_d Z_d(a))-at>\bInd(t)-\epsilon$,
+where $v_d$ is its cell volume. This is possible by \eqref{eq:ind}, with finiteness by Lemma~\ref{lem:tent}. Repeat this block $\lfloor k/d\rfloor$ times and use the unit grid in any leftover coordinates. The last coordinates have unit energy. The resulting lower bound on $R_t$ tends to a value at least $\bInd(t)-\epsilon$. For $\epsilon=1/j$, switch to the $j$th choice at a sufficiently large increasing dimension so that $d/k\le1/j$ and the lower bound is at least $\bInd(t)-2/j$ thereafter for that choice. Together with \eqref{eq:smallblock} this proves attainability and the claim follows from Proposition~\ref{prop:all}.
+\end{proof}
+
+The upper bound on the limiting rate remains valid for a mixture of $\exp(o(k))$ such laws on the same torus, if $m=o(k)$ uniformly over the components. Keep the term in which both samples use a component of largest weight. This multiplies that component's conflict count by at least $\exp(-o(k))$. General dependent inputs have no such hypothesis.
+
+\section{The best scalar grid at small conflict thresholds}
+
+Let $B(a)=-\log J(a)$ and $U(t)=\sup_{a\ge0}(B(a)-at)$. Write $a_t$ for the unique solution of $B'(a_t)=t$ when $t>0$ is sufficiently small. Recall $r(a)$ from \eqref{eq:H}.
+
+\begin{theorem}\label{thm:small}
+For all sufficiently small fixed $t>0$ there exists $\delta_t>0$ such that, for every $k\ge1$,
+\begin{align}
+ \bInd(t)&\le-\log\delta_t-\frac1k\log
+        \#\{z\in\Z^k:G(\delta_t z)<kt\}\nonumber\\
+ &\le\bInd(t)+\frac{2\log7+3\log(8k)}k .\label{eq:countgrid}
+\end{align}
+The uniform input has limiting rate $U(t)$, and as $t\downarrow0$,
+\begin{align}
+ \bInd(t)-U(t)&=2r(a_t)(1+o(1)),\label{eq:smallt}\\
+ \tfrac12\log(2\pi e(1-e^{-t}))+\bInd(t)&=\tfrac12t+O(t^2).\label{eq:euclscale}
+\end{align}
+The improvement in \eqref{eq:smallt} is positive and smaller than every positive power of $t$ for small enough $t$ depending on that power.
+\end{theorem}
+
+\begin{proof}
+For the uniform input $v\,d\sigma$ is Lebesgue measure, so one may take a product torus with one-dimensional blocks. Then $vZ(a)=J(a)^k$. The estimate $Q_t\le e^{akt} Z(a)$ gives $R_t\ge U(t)$. To get the opposite bound repeat the replacement argument of Theorem~\ref{thm:blocks} using the exact $J(a)^k$ at the step of undoing the tilt. For small $t$ we have $U(t)>0$ by the calculation below, and the initial ratio case also gives the bound. Hence the limit is $U(t)$.
+
+Differentiating $B$ under the integral shows that $B'$ is the mean of $g$ under $h_a/J(a)$ and $B''$ is its negative variance, strictly negative. For large $a$ one has
+\begin{align}
+ B(a)&=\tfrac12\log(a/\pi)+3/(8a)+O(a^{-2}),\nonumber\\
+ B'(a)&=1/(2a)-3/(8a^2)+O(a^{-3}),\qquad
+ B''(a)=-1/(2a^2)+O(a^{-3}).\label{eq:B}
+\end{align}
+For instance the digamma difference from the gamma ratio for $J$ gives
+\[
+ B'(a)=\int_0^\infty \frac{e^{-(a+1)x}}{1+e^{-x/2}}\,dx .
+\]
+This follows by writing each reciprocal in the digamma difference series \cite[5.7.6]{dlmf} as an exponential integral and summing a geometric series. Expand $e^{-x}/(1+e^{-x/2})=1/2-3x/8+O(x^2)$ near zero, integrating also with factor $-x$ for $B''$. The tail away from zero is exponentially small. Integrate the derivative expansion and use $J(a)\sqrt a\to\sqrt\pi$ by Stirling to fix the constant. This proves \eqref{eq:B}. Thus $a_t$ exists uniquely for small $t$ and
+\begin{equation}\label{eq:Ut}
+ a_t=\frac1{2t}-\frac34+O(t),\qquad
+ U(t)=B(a_t)-a_t t=-\tfrac12\log(2\pi e t)+\tfrac34t+O(t^2).
+\end{equation}
+
+Since $\bInd(t)\ge U(t)\to\infty$ and $\beta(a)\le\frac12\log\max(1,a)$, only arbitrarily large powers matter as $t\downarrow0$. For $a\ge a_0$, $\beta=\beta_1$ by Theorem~\ref{thm:crystal} and this function is continuous there. Indeed for each fixed scalar input the derivative of $-\log(vZ(a))$ is the mean cost under the tilt. Differentiation is justified locally at positive $a$ by boundedness of $G e^{-aG}$ on the open interval. The tail estimate \eqref{eq:tailtilt} bounds this mean by $(2\log7+2)/a$ uniformly over scalar inputs. Their supremum is therefore locally Lipschitz. Also $\beta(a)-at\to-\infty$ as $a\to\infty$ for fixed $t>0$. For sufficiently small $t$ let $a_*=a_*(t)\ge a_0$ attain the supremum in \eqref{eq:ind} and choose $\delta_t$ as in Theorem~\ref{thm:crystal} at this power. For the grid, $vZ(a_*)=\exp(-k\beta(a_*))$. Apply $Q_t\le e^{a_*kt}Z(a_*)$ and Theorem~\ref{thm:blocks} with $m=1$, $l=k$ to get \eqref{eq:countgrid}. The grid count includes the origin.
+
+To prove \eqref{eq:smallt}, note first that $a_*\to\infty$. Outside $[a_t/2,2a_t]$, the loss in $B(a)-at$ from its maximum is bounded below by a positive constant for small $t$. Indeed by strict concavity it suffices to check the endpoints, whose losses tend to $(x-1-\log x)/2$ for $x=1/2,2$ by \eqref{eq:B}. Since $\beta(a_*)-B(a_*)\to0$ by \eqref{eq:price}, $a_*$ lies inside the interval. By \eqref{eq:B} the negative second derivative there is bounded below by a positive constant times $a_t^{-2}$. Hence
+\[
+ c\,\frac{(a_*-a_t)^2}{a_t^2}
+ \le U(t)-(B(a_*)-a_*t)\le\beta(a_*)-B(a_*)\le C e^{-c'a_t}
+\]
+by \eqref{eq:price} and \eqref{eq:r}. Thus $a_*-a_t=o(1)$, so $r(a_*)/r(a_t)\to1$ by the asymptotic with a constant in \eqref{eq:r}. Use
+\[
+ \beta(a_t)-B(a_t)\le\bInd(t)-U(t)\le\beta(a_*)-B(a_*)
+\]
+and \eqref{eq:price}. This proves \eqref{eq:smallt}. Finally $\log((1-e^{-t})/t)=-t/2+O(t^2)$, so \eqref{eq:Ut} gives \eqref{eq:euclscale}. We have first computed a rate at each fixed small $t$ and only then expanded that rate.
+\end{proof}
+
+\paragraph{Relation to Euclidean separation.}
+By convexity of $s\mapsto-\log(1-s)$, the conflict region lies inside the open Euclidean ball of radius $\sqrt{k(1-e^{-t})}$. Thus for the optimal Euclidean ball packing density $\Delta_k$ and unit ball volume $V_k$,
+\[
+ \tfrac12\log(2\pi e(1-e^{-t}))+F_k(t)
+ \ \ge\ k^{-1}\log(2^k\Delta_k)
+          +\tfrac12\log(2\pi e/k)-k^{-1}\log V_k.
+\]
+Here the right side follows by scaling the intensity of a packing of minimum distance one. The independent sampling result bounds a restricted optimum from above. Proposition~\ref{prop:all} allows fully dependent inputs. In particular \eqref{eq:euclscale} cannot replace $F_k(t)$ on the left to infer an upper bound on $\Delta_k$.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The proof uses analytic estimates, with no numerically chosen cutoff. Independent finite checks used high-precision quadrature, a finite spatial sum, Bessel samples and rational identities. They test signs, stationarity and cancellations without establishing an admissible minimum power.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\bibitem{clv} E. Carneiro, F. Littmann and J. D. Vaaler.
+Gaussian subordination for the Beurling--Selberg extremal problem.
+\emph{Trans. Amer. Math. Soc.} \textbf{365} (2013), 3493--3534.
+\doi{10.1090/S0002-9947-2013-05716-9}. \arxiv{1008.4969v2}.
+
+\bibitem{ckmrv} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska.
+Universal optimality of the $E_8$ and Leech lattices and interpolation formulas.
+\emph{Ann. of Math.} \textbf{196} (2022), 983--1082.
+\doi{10.4007/annals.2022.196.3.3}. \arxiv{1902.05438v3}.
+
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions.
+Sections 5.7, 10.2, 10.6, 10.9 and 10.21.
+\url{https://dlmf.nist.gov/}.
+
+\bibitem{edwin} R. Edwin.
+Distribution of points on the real line under a class of repulsive potentials.
+\emph{Pure Appl. Math. Q.} \textbf{21} (2025), 2321--2368.
+\doi{10.4310/PAMQ.251222233001}. \arxiv{2405.11428v7}.
+
+\bibitem{likos} C. N. Likos, B. M. Mladek, D. Gottwald and G. Kahl.
+Why do ultrasoft repulsive particles cluster and crystallize?
+Analytical results from density-functional theory.
+\emph{J. Chem. Phys.} \textbf{126} (2007), 224502.
+\doi{10.1063/1.2738064}. \arxiv{cond-mat/0702240v2}.
+
+\bibitem{mendoza} A. Mendoza-Coto, R. Cenci, G. Pupillo, R. D\'iaz-M\'endez and E. Babaev.
+Cluster self-assembly condition for arbitrary interaction potentials.
+\emph{Soft Matter} \textbf{17} (2021), 915--923.
+\doi{10.1039/D0SM00650E}. \arxiv{2010.04631v1}.
+
+\bibitem{suto1} A. S\"ut\H{o}.
+Ground state at high density.
+\emph{Comm. Math. Phys.} \textbf{305} (2011), 657--710.
+\doi{10.1007/s00220-011-1276-z}. \arxiv{1004.5260v2}.
+
+\bibitem{suto2} A. S\"ut\H{o}.
+Superimposed particles in 1D ground states.
+\emph{J. Phys. A} \textbf{44} (2011), 035205.
+\doi{10.1088/1751-8113/44/3/035205}. \arxiv{1009.0431v3}.
+\end{thebibliography}
+
+\end{document}
