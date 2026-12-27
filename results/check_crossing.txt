@@ -1,0 +1,4 @@
+Independent laws 84 paths below to above or equal 80016
+Crossings landing exactly on the threshold 1800
+Actual grid count and moment checks 160
+Checks passed

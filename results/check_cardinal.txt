@@ -1,0 +1,10 @@
+a 18.5 spacing 0.24720270731187876 gain/(2r) 1.000015588498419
+Seven double contacts and 28 nearby positive values. Scaled correction gap below 1e-23
+a 32 spacing 0.15785930043256697 gain/(2r) 1.000000086181375
+Seven double contacts and 28 nearby positive values. Scaled correction gap below 1e-23
+a 57.25 spacing 0.094869411378061716 gain/(2r) 1.000000000009419
+Seven double contacts and 28 nearby positive values. Scaled correction gap below 1e-23
+a 80 spacing 0.069981071466915092 gain/(2r) 1.000000000000004
+Seven double contacts and 28 nearby positive values. Scaled correction gap below 1e-23
+Exact cancellation tests 147
+Checks passed
